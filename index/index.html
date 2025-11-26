@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizamos el sujeto - Colegio La Salle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="logo.png" alt="Colegio La Salle">
+            </div>
+            <div class="title-section">
+                <h1>Analizamos el sujeto</h1>
+                <p class="subtitle">Exposición de Comunicación - 6to de Primaria</p>
+            </div>
+        </div>
+        <nav>
+            <button class="nav-btn active" data-section="juego">Inicio / Juego</button>
+            <button class="nav-btn" data-section="concepto">Concepto de sujeto</button>
+            <button class="nav-btn" data-section="tipos">Tipos de sujeto</button>
+            <button class="nav-btn" data-section="elementos">Elementos del sujeto</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCIÓN: JUEGO PRINCIPAL -->
+        <section id="juego" class="section active">
+            <h2>¡Vamos a analizar oraciones!</h2>
+            <p class="intro-text">Selecciona una oración y descubre todos sus elementos paso a paso.</p>
+            
+            <div id="oracion-selector" class="oracion-selector">
+                <h3>Elige una oración:</h3>
+                <div class="oracion-grid">
+                    <button class="oracion-card" data-id="0">El gato negro duerme en el sofá.</button>
+                    <button class="oracion-card" data-id="1">María y Pedro estudian matemáticas.</button>
+                    <button class="oracion-card" data-id="2">Jugamos fútbol todos los días.</button>
+                    <button class="oracion-card" data-id="3">El profesor de ciencias explicó la lección.</button>
+                    <button class="oracion-card" data-id="4">Compramos frutas en el mercado.</button>
+                    <button class="oracion-card" data-id="5">Los niños del colegio, muy alegres, cantan en el patio.</button>
+                    <button class="oracion-card" data-id="6">Ana y Luis, mis primos, viven en Arequipa.</button>
+                    <button class="oracion-card" data-id="7">Leemos cuentos interesantes.</button>
+                    <button class="oracion-card" data-id="8">Los estudiantes de sexto grado, muy talentosos, y los profesores, excelentes educadores, coordinan la feria.</button>
+                </div>
+            </div>
+
+            <div id="juego-area" class="juego-area hidden">
+                <button id="btn-volver" class="btn-secondary">← Volver a las oraciones</button>
+                
+                <div class="juego-layout">
+                    <div class="juego-content">
+                        <div class="oracion-display">
+                            <h3>Oración seleccionada:</h3>
+                            <p id="oracion-text" class="oracion-text"></p>
+                        </div>
+
+                        <div id="pregunta-area" class="pregunta-area">
+                            <h3 id="pregunta-titulo"></h3>
+                            <p id="pregunta-instruccion"></p>
+                            <div id="opciones-container" class="opciones-container"></div>
+                            <div id="feedback" class="feedback hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="tabla-analisis-container">
+                        <h3>Análisis de la oración</h3>
+                        <table id="tabla-analisis" class="tabla-analisis">
+                            <thead>
+                                <tr>
+                                    <th>Elemento</th>
+                                    <th>Tipo</th>
+                                    <th>Regla</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-body">
+                                <tr class="empty-row">
+                                    <td colspan="3">Completa el análisis para llenar la tabla</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONCEPTO DE SUJETO -->
+        <section id="concepto" class="section">
+            <h2>Concepto de sujeto</h2>
+            
+            <div class="ejemplo-section">
+                <h3>Ejemplos de sujetos en diferentes posiciones:</h3>
+                
+                <div class="ejemplo-card">
+                    <h4>Sujeto al inicio:</h4>
+                    <p class="ejemplo"><span class="sujeto">El perro</span> corre por el parque.</p>
+                </div>
+
+                <div class="ejemplo-card">
+                    <h4>Sujeto en el centro:</h4>
+                    <p class="ejemplo">En el parque, <span class="sujeto">el perro</span> corre feliz.</p>
+                </div>
+
+                <div class="ejemplo-card">
+                    <h4>Sujeto al final:</h4>
+                    <p class="ejemplo">Corre feliz por el parque <span class="sujeto">el perro</span>.</p>
+                </div>
+            </div>
+
+            <details class="concepto-box">
+                <summary>📖 Ver concepto</summary>
+                <div class="concepto-content">
+                    <p><strong>El sujeto</strong> es la persona, animal o cosa de quien se habla en la oración.</p>
+                    <p>El sujeto puede estar ubicado en cualquier parte de la oración: al inicio, en el centro o al final.</p>
+                </div>
+            </details>
+        </section>
+
+        <!-- SECCIÓN: TIPOS DE SUJETO -->
+        <section id="tipos" class="section">
+            <h2>Tipos de sujeto</h2>
+            
+            <details class="concepto-box">
+                <summary>📖 Criterios de clasificación del sujeto</summary>
+                <div class="concepto-content">
+                    <p><strong>El sujeto se clasifica según dos criterios:</strong></p>
+                    <ol>
+                        <li>Primero se clasifica por <strong>presencia</strong>: expreso o tácito.</li>
+                        <li>Luego por <strong>número de núcleos</strong>: simple o compuesto.</li>
+                        <li>Se pueden combinar: expreso simple, expreso compuesto, tácito simple, tácito compuesto.</li>
+                    </ol>
+                </div>
+            </details>
+
+            <div class="tipos-grid">
+                <!-- SUJETO EXPRESO -->
+                <div class="tipo-card">
+                    <h3>Sujeto expreso</h3>
+                    <div class="ejemplos-lista">
+                        <p class="ejemplo"><span class="sujeto">La niña</span> estudia matemáticas.</p>
+                        <p class="ejemplo"><span class="sujeto">Mi hermano</span> juega baloncesto.</p>
+                        <p class="ejemplo"><span class="sujeto">El libro de historia</span> está en la mesa.</p>
+                    </div>
+                    <details class="concepto-box">
+                        <summary>📖 Ver concepto</summary>
+                        <div class="concepto-content">
+                            <p>El <strong>sujeto expreso</strong> es el que aparece de forma explícita, escrito en la oración.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- SUJETO TÁCITO -->
+                <div class="tipo-card">
+                    <h3>Sujeto tácito</h3>
+                    <div class="ejemplos-lista">
+                        <p class="ejemplo"><span class="sujeto-tacito">[Yo]</span> leo un libro cada noche.</p>
+                        <p class="ejemplo"><span class="sujeto-tacito">[Nosotros]</span> fuimos al cine.</p>
+                        <p class="ejemplo"><span class="sujeto-tacito">[Ellos]</span> cantan muy bien.</p>
+                    </div>
+                    <details class="concepto-box">
+                        <summary>📖 Ver concepto</summary>
+                        <div class="concepto-content">
+                            <p>El <strong>sujeto tácito</strong> es el que no está escrito, pero se sobrentiende por el contexto o la conjugación del verbo.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- SUJETO SIMPLE -->
+                <div class="tipo-card">
+                    <h3>Sujeto simple</h3>
+                    <div class="ejemplos-lista">
+                        <p class="ejemplo"><span class="sujeto">La niña</span> estudia.</p>
+                        <p class="ejemplo"><span class="sujeto">El maestro</span> explica la lección.</p>
+                        <p class="ejemplo"><span class="sujeto">Mi perro</span> corre rápido.</p>
+                    </div>
+                    <details class="concepto-box">
+                        <summary>📖 Ver concepto</summary>
+                        <div class="concepto-content">
+                            <p>El <strong>sujeto simple</strong> es el que tiene un solo núcleo (sustantivo o pronombre).</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- SUJETO COMPUESTO -->
+                <div class="tipo-card">
+                    <h3>Sujeto compuesto</h3>
+                    <div class="ejemplos-lista">
+                        <p class="ejemplo"><span class="sujeto">Carlos y Ana</span> juegan fútbol.</p>
+                        <p class="ejemplo"><span class="sujeto">El perro y el gato</span> duermen juntos.</p>
+                        <p class="ejemplo"><span class="sujeto">María, Pedro y Luis</span> estudian inglés.</p>
+                    </div>
+                    <details class="concepto-box">
+                        <summary>📖 Ver concepto</summary>
+                        <div class="concepto-content">
+                            <p>El <strong>sujeto compuesto</strong> es el que tiene dos o más núcleos, unidos generalmente por "y".</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ELEMENTOS DEL SUJETO -->
+        <section id="elementos" class="section">
+            <h2>Elementos del sujeto</h2>
+            
+            <div class="elementos-grid">
+                <!-- NÚCLEO -->
+                <div class="elemento-card">
+                    <h3>Núcleo del sujeto</h3>
+                    <div class="ejemplos-lista">
+                        <p class="ejemplo">
+                            <span class="sujeto">El <span class="nucleo">perro</span> negro</span> corre.
+                        </p>
+                        <p class="ejemplo">
+                            <span class="sujeto">Mi <span class="nucleo">hermana</span> mayor</span> estudia.
+                        </p>
+                        <p class="ejemplo">
+                            <span class="sujeto">Los <span class="nucleo">niños</span> del colegio</span> juegan.
+                        </p>
+                    </div>
+                    <details class="concepto-box">
+                        <summary>📖 Ver concepto</summary>
+                        <div class="concepto-content">
+                            <p>El <strong>núcleo del sujeto</strong> es la palabra más importante del sujeto, generalmente un sustantivo o pronombre.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- MODIFICADOR DIRECTO -->
+                <div class="elemento-card">
+                    <h3>Modificador directo (MD)</h3>
+                    <div class="ejemplos-lista">
+                        <p class="ejemplo">
+                            <span class="sujeto"><span class="md">El</span> perro <span class="md">negro</span></span> corre.
+                        </p>
+                        <p class="ejemplo">
+                            <span class="sujeto"><span class="md">Mi</span> hermana <span class="md">mayor</span></span> estudia.
+                        </p>
+                        <p class="ejemplo">
+                            <span class="sujeto"><span class="md">Los</span> niños <span class="md">alegres</span></span> juegan.
+                        </p>
+                    </div>
+                    <details class="concepto-box">
+                        <summary>📖 Ver concepto</summary>
+                        <div class="concepto-content">
+                            <p>El <strong>modificador directo</strong> es una palabra o grupo de palabras que acompaña al núcleo sin preposición y lo describe o precisa.</p>
+                            <p>Pueden ser artículos (el, la, los, las, un, una) o adjetivos (negro, mayor, alegres).</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- MODIFICADOR INDIRECTO -->
+                <div class="elemento-card">
+                    <h3>Modificador indirecto (MI)</h3>
+                    <div class="ejemplos-lista">
+                        <p class="ejemplo">
+                            <span class="sujeto">Los niños <span class="mi">del colegio</span></span> juegan.
+                        </p>
+                        <p class="ejemplo">
+                            <span class="sujeto">El libro <span class="mi">de matemáticas</span></span> está en la mesa.
+                        </p>
+                        <p class="ejemplo">
+                            <span class="sujeto">La casa <span class="mi">con jardín</span></span> es hermosa.
+                        </p>
+                    </div>
+                    <details class="concepto-box">
+                        <summary>📖 Ver concepto</summary>
+                        <div class="concepto-content">
+                            <p>El <strong>modificador indirecto</strong> es una palabra o grupo de palabras que acompaña al núcleo mediante una preposición (de, con, para, en, etc.).</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- APOSICIÓN -->
+                <div class="elemento-card">
+                    <h3>Aposición</h3>
+                    <div class="ejemplos-lista">
+                        <p class="ejemplo">
+                            <span class="sujeto">Ana, <span class="aposicion">mi prima</span>,</span> vive en Lima.
+                        </p>
+                        <p class="ejemplo">
+                            <span class="sujeto">El doctor Pérez, <span class="aposicion">un gran médico</span>,</span> ayuda a todos.
+                        </p>
+                        <p class="ejemplo">
+                            <span class="sujeto">Lima, <span class="aposicion">la capital del Perú</span>,</span> es muy grande.
+                        </p>
+                    </div>
+                    <details class="concepto-box">
+                        <summary>📖 Ver concepto</summary>
+                        <div class="concepto-content">
+                            <p>La <strong>aposición</strong> es un sustantivo o grupo nominal que explica o aclara al núcleo del sujeto, y suele ir entre comas.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="creditos">Desarrollado por: Aarón Zegarra Pacheco y Gabriel Valdivia Sanz – 6to 'A'</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
